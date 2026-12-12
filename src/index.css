@@ -100,21 +100,6 @@ button {
   scrollbar-width: none;
 }
 
-@keyframes pop-in {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.animate-pop {
-  animation: pop-in 0.25s ease-out;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -123,10 +108,6 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.pb-safe {
-  padding-bottom: var(--safe-bottom);
 }
 
 /* One calm, green visual system across every mobile screen. */
@@ -161,7 +142,6 @@ body { background: #eaf0ec; color: #202d26; }
 .month-navigation .icon-button { min-height: 36px; }
 .summary-card { background: white; border: 1px solid #e2ebe6; border-radius: 22px; padding: 20px; box-shadow: 0 4px 16px #23372b04; }
 .dark .summary-card { background: #161616; border-color: #303030; }
-.summary-badge { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 8px; letter-spacing: .06em; font-weight: 700; color: #00815f; background: #e6f7ef; border-radius: 20px; padding: 6px 8px; }
 .slim-summary { display: flex; align-items: center; justify-content: space-between; max-height: 0; padding: 0 16px; overflow: hidden; font-size: 12px; transition: max-height .15s; }
 .slim-summary.visible { max-height: 36px; height: 36px; }
 .shortcut-card { display: flex; align-items: center; gap: 9px; padding: 15px 12px; background: #eaf5ef; border-radius: 15px; color: #00815f; min-width: 0; }
@@ -238,7 +218,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   --color-teal-950: #171717;
 }
 .dark body { background: #080808; }
-.dark .small-button, .dark .info-note, .dark .page-icon, .dark .summary-badge {
+.dark .small-button, .dark .info-note, .dark .page-icon {
   background: #252525;
   color: #e5e5e5;
 }
@@ -250,3 +230,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 .shortcut-card { justify-content: center; gap: 4px; padding: 8px 3px; min-height: 44px; }
 .shortcut-card span { flex: initial; font-size: 11px; }
+
+/* Enter animations (replace framer-motion; same feel, no JS). */
+@keyframes anim-fade { from { opacity: 0; } }
+@keyframes anim-sheet-up { from { transform: translateY(100%); } }
+@keyframes anim-drop { from { transform: translateY(-50px); opacity: 0; } }
+.anim-fade { animation: anim-fade .2s ease-out; }
+.anim-sheet-up { animation: anim-sheet-up .32s cubic-bezier(.22, 1, .36, 1); }
+.anim-drop { animation: anim-drop .25s cubic-bezier(.22, 1, .36, 1); }

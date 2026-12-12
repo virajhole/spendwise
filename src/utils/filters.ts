@@ -32,9 +32,3 @@ export function filterTransactions(txs: Transaction[], f: FilterState): Transact
   });
 }
 
-/** True when any filter is active (used for the "clear" affordance). */
-export function hasActiveFilters(f: FilterState): boolean {
-  return Boolean(
-    f.search.trim() || f.filterCategory || f.dateFrom || f.dateTo || f.minAmount !== null || f.maxAmount !== null,
-  );
-}

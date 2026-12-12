@@ -44,7 +44,7 @@ export function parseQuickEntry(text: string, categories: Category[]): ParsedQui
   const isLoan = new RegExp(`\\b${HINGLISH_LOAN}\\b`, "i").test(normalizedIntent)
     || /\b(?:maine|mene|main|meine|i)\b.+\bko\b.{0,50}\b(?:diya|diye|de\s+diye)\b/i.test(normalizedIntent);
 
-  let person = "";
+  let person: string;
   if (isLoan) {
     const gaveMoney = normalizedIntent.match(/^(?:(?:maine|mene|main|meine|i)\s+)?(.+?)\s+ko\s+(?:paise\s+)?(?:diya|diye|de\s+diye)?\s*(?:udhar(?:i)?|loan|lend|lent)?\s*$/i);
     const personBeforeKo = normalizedIntent.match(/^(?:(?:maine|mene|main|meine|i)\s+)?(.+?)\s+ko\b/i);
@@ -62,7 +62,7 @@ export function parseQuickEntry(text: string, categories: Category[]): ParsedQui
   const takesShare = rawNote.match(/^(.+?)\s+(?:take|takes|owe|owes)\b/i);
   let kind: FinanceDetails["kind"] = "expense";
   let finance: FinanceDetails;
-  let note = rawNote;
+  let note: string;
   if (takesShare) {
     person = takesShare[1].replace(/\b(?:maine|mene|main|i|paid|bill|the|for)\b/gi, " ").replace(/\s+/g, " ").trim();
     if (!person || person.split(/\s+/).length > 3) throw new Error("Friend ka naam clear likho, jaise: Rini take 300 dinner.");

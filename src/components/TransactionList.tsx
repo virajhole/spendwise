@@ -1,5 +1,4 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ReceiptText, Trash2, X } from "lucide-react";
 import type { Category, Transaction } from "../db/types";
@@ -235,14 +234,9 @@ export default function TransactionList({ transactions, categories, currency, se
         </>
       )}
 
-      <AnimatePresence>
         {toast ? (
-          <motion.div
-            initial={{ y: -60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -60, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+72px)] z-30 mx-auto flex max-w-[420px] items-center justify-between gap-3 rounded-2xl bg-slate-800 px-4 py-3 text-white shadow-xl dark:bg-slate-700"
+          <div
+            className="anim-drop fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+72px)] z-30 mx-auto flex max-w-[420px] items-center justify-between gap-3 rounded-2xl bg-slate-800 px-4 py-3 text-white shadow-xl dark:bg-slate-700"
             role="status"
           >
             <span className="text-sm">
@@ -253,9 +247,8 @@ export default function TransactionList({ transactions, categories, currency, se
             <button onClick={() => handleRestore(toast.txs)} className="text-sm font-bold text-teal-300">
               UNDO
             </button>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
     </div>
   );
 }

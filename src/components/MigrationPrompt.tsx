@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { CloudUpload, Loader2 } from "lucide-react";
 import { useDataStore, dismissMigration, startMigration } from "../store/data";
 import { countLegacyTransactions } from "../db/migrate";
@@ -26,21 +25,13 @@ export default function MigrationPrompt() {
   const running = migration.status === "running";
 
   return (
-    <AnimatePresence>
-      <motion.div
-        className="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+      <div
+        className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/40"
         role="dialog"
         aria-label="Import local data"
       >
-        <motion.div
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "100%" }}
-          transition={{ type: "spring", damping: 30, stiffness: 300 }}
-          className="w-full max-w-[480px] rounded-t-3xl bg-white p-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] dark:bg-slate-900"
+        <div
+          className="anim-sheet-up w-full max-w-[480px] rounded-t-3xl bg-white p-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] dark:bg-slate-900"
         >
           <div className="flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600/10 text-teal-600" aria-hidden>
@@ -90,8 +81,7 @@ export default function MigrationPrompt() {
               {running ? "Importing…" : "Import to cloud"}
             </button>
           </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
+        </div>
+      </div>
   );
 }

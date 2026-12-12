@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { suggestCategoryName } from "./calc";
-import { EMPTY_FILTERS, filterTransactions, hasActiveFilters } from "./filters";
+import { EMPTY_FILTERS, filterTransactions } from "./filters";
 import type { Transaction } from "../db/types";
 
 const tx = (over: Partial<Transaction>): Transaction => ({
@@ -55,12 +55,10 @@ describe("filterTransactions", () => {
     expect(filterTransactions(txs, { ...EMPTY_FILTERS, maxAmount: 100 }).map((t) => t.id)).toEqual(["1", "2"]);
   });
 
-  it("combines filters and reports active state", () => {
+  it("combines filters", () => {
     const f = { ...EMPTY_FILTERS, search: "a", minAmount: 5 };
     const r = filterTransactions(txs, f);
     // notes containing "a" above ₹5: Tea (15), Rapido (28) — Netflix has no "a"
     expect(r.map((t) => t.id)).toEqual(["1", "2"]);
-    expect(hasActiveFilters(f)).toBe(true);
-    expect(hasActiveFilters(EMPTY_FILTERS)).toBe(false);
   });
 });
