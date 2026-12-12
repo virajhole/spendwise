@@ -12,6 +12,8 @@ const SettingsPage = lazy(() => import("./pages/Settings"));
 const Login = lazy(() => import("./pages/Login"));
 const People = lazy(() => import("./pages/People"));
 const Wallet = lazy(() => import("./pages/Wallet"));
+const Splitwise = lazy(() => import("./pages/Splitwise"));
+const Invite = lazy(() => import("./pages/Invite"));
 
 /** Fixed "Offline, will sync" badge. */
 function OfflineBadge() {
@@ -60,10 +62,12 @@ export default function App() {
       >
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/invite/:token" element={<Invite />} />
           <Route element={<RequireAuth />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/people" element={<People />} />
+            <Route path="/splitwise" element={<Splitwise />} />
             <Route path="/wallet" element={<Wallet />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
