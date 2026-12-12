@@ -1,10 +1,11 @@
-import { BarChart3, Home, Settings, Users, Wallet } from "lucide-react";
+import { BarChart3, Home, Settings, SplitSquareHorizontal, Users, Wallet } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useHaptics } from "../hooks/useHaptics";
 
 const tabs = [
   { to: "/", label: "Home", icon: Home },
   { to: "/people", label: "People", icon: Users },
+  { to: "/splitwise", label: "Split", icon: SplitSquareHorizontal },
   { to: "/wallet", label: "Wallet", icon: Wallet },
   { to: "/stats", label: "Reports", icon: BarChart3 },
   { to: "/settings", label: "Settings", icon: Settings },
