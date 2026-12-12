@@ -302,9 +302,20 @@ function AddSplitSheet({ me, myName, friends, invites, currency, onClose, onSave
         {people.some(p => p.key.startsWith("new:")) && <p className="info-note mt-2 text-xs text-slate-500">New people get an invite link. Once they sign in, this split shows up in their app.</p>}
       </div>
 
-      <label className="field-label">Paid by<select className="field" value={payer} onChange={e => setPayer(e.target.value)}>
-        {people.map(p => <option key={p.key} value={p.key}>{p.isMe ? "You" : p.name}</option>)}
+      <label className="field-label">Paid by<select className="field" value={payer} onChange={e => {
+        // Picking a friend who isn't in the split yet adds them to it.
+        const friend = suggestions.find(s => s.key === e.target.value);
+        if (friend) addPerson(friend);
+        setPayer(e.target.value);
+      }}>
+        <optgroup label="In this split">
+          {people.map(p => <option key={p.key} value={p.key}>{p.isMe ? "You" : p.name}</option>)}
+        </optgroup>
+        {!!suggestions.length && <optgroup label="Your friends">
+          {suggestions.map(s => <option key={s.key} value={s.key}>{s.name}{s.inviteId ? " (invited)" : ""}</option>)}
+        </optgroup>}
       </select></label>
+      {payer !== me && <p className="text-xs text-slate-500">{people.find(p => p.key === payer)?.name} paid, so everyone else's share is owed to them.</p>}
 
       <div className="segmented"><button type="button" className={mode === "equal" ? "active" : ""} onClick={() => setMode("equal")}>Equally</button><button type="button" className={mode === "exact" ? "active" : ""} onClick={() => setMode("exact")}>Exact amounts</button></div>
       <div className="surface space-y-2 p-3">{people.map((p, i) => <label key={p.key} className="flex items-center justify-between gap-3 text-sm">
