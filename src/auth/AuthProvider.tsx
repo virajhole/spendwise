@@ -4,6 +4,7 @@ import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 import { cleanOAuthUrl } from "./oauth";
 import { bootUserData, resetDataStore } from "../store/data";
+import { pendingInvite } from "../splitwise/api";
 
 interface AuthResult {
   error?: string;
@@ -48,13 +49,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // from the address bar so refresh/share never re-processes them.
         cleanOAuthUrl();
         void bootUserData(nextSession.user.id);
+        // Came back from Google / email confirmation after opening an invite link.
+        const invite = pendingInvite();
+        if (invite && !window.location.pathname.startsWith("/invite/")) navigate(`/invite/${invite}`, { replace: true });
       } else if (event === "SIGNED_IN" && nextSession?.user) {
         cleanOAuthUrl();
         void bootUserData(nextSession.user.id);
         // After a successful sign-in (password or OAuth redirect) always land
         // on the dashboard. Deep links like /stats survive restarts because
         // they only fire INITIAL_SESSION.
-        navigate("/", { replace: true });
+        // A split invite opened before signing in is accepted on its page.
+        const invite = pendingInvite();
+        navigate(invite ? `/invite/${invite}` : "/", { replace: true });
       } else if (event === "SIGNED_OUT") {
         resetDataStore();
       }
