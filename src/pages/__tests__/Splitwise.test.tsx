@@ -77,4 +77,26 @@ describe("Splitwise page", () => {
     expect(await screen.findByText(/\/invite\/tok-2/)).toBeInTheDocument();
     expect(screen.getByText(/\/invite\/tok-1/)).toBeInTheDocument();
   });
+
+  it("lists all friends under Paid by and adds the chosen payer to the split", async () => {
+    api.fetchFriends.mockResolvedValue([{ friendId: "u-kishor", name: "Kishor" }]);
+    api.createSplit.mockResolvedValue({ id: "s3", invites: [] });
+    renderPage();
+    await screen.findByRole("heading", { name: "Kishor" });
+    fireEvent.click(screen.getByRole("button", { name: /add a split/i }));
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Movie" } });
+    fireEvent.change(screen.getByLabelText(/bill total/i), { target: { value: "400" } });
+    const paidBy = screen.getByLabelText(/paid by/i);
+    expect(within(paidBy).getByRole("option", { name: "Kishor" })).toBeInTheDocument();
+    expect(within(paidBy).getByRole("option", { name: "Arbaaz (invited)" })).toBeInTheDocument();
+    fireEvent.change(paidBy, { target: { value: "u-kishor" } });
+    expect(screen.getByRole("button", { name: "Remove Kishor" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /save split/i }));
+
+    await waitFor(() => expect(api.createSplit).toHaveBeenCalled());
+    expect(api.createSplit.mock.calls[0][0].members).toEqual([
+      expect.objectContaining({ name: "Viraj", share: 200, isPayer: false, isMe: true }),
+      expect.objectContaining({ name: "Kishor", share: 200, isPayer: true, friendId: "u-kishor" }),
+    ]);
+  });
 });
