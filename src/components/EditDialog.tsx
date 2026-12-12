@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Trash2, X } from "lucide-react";
 import { NOTE_MAX_LENGTH, type Category, type Transaction } from "../db/types";
 import type { FinanceDetails } from "../db/types";
@@ -81,25 +80,18 @@ export default function EditDialog({ tx, categories, onClose, onSave, onDelete }
   };
 
   return (
-    <AnimatePresence>
+    <>
       {tx ? (
-        <motion.div
-          className="fixed inset-0 z-40 flex items-end justify-center bg-black/40"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+        <div
+          className="anim-fade fixed inset-0 z-40 flex items-end justify-center bg-black/40"
           onClick={onClose}
         >
-          <motion.div
+          <div
             role="dialog"
             aria-modal="true"
             aria-label="Edit expense"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[85vh] w-full max-w-[480px] flex-col rounded-t-3xl bg-white dark:bg-slate-900"
+            className="anim-sheet-up flex max-h-[85vh] w-full max-w-[480px] flex-col rounded-t-3xl bg-white dark:bg-slate-900"
             style={{ maxHeight: "85dvh" }}
           >
             <div className="flex items-center justify-between px-5 pb-2 pt-4">
@@ -219,9 +211,9 @@ export default function EditDialog({ tx, categories, onClose, onSave, onDelete }
                 Save changes
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       ) : null}
-    </AnimatePresence>
+    </>
   );
 }

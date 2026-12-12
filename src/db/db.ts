@@ -65,7 +65,3 @@ export interface Settings {
   value: unknown;
 }
 
-export interface AppMeta {
-  key: string;
-  value: unknown;
-}

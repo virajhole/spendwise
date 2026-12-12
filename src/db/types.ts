@@ -262,10 +262,6 @@ export function inRange(date: string, range: DateRange): boolean {
   return date >= range.from && date <= range.to;
 }
 
-export function rangeKey(range: DateRange): string {
-  return `${range.from}:${range.to}`;
-}
-
 // ---------------------------------------------------------------------------
 // Supabase row types + mappers
 // ---------------------------------------------------------------------------
