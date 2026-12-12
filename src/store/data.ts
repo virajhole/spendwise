@@ -235,7 +235,7 @@ export async function bootUserData(userId: string): Promise<void> {
   void loadRange(currentRange());
   const [categories, recurrings, pendingOps] = await Promise.all([
     cachedCloudLoad(userId, "categories", "all", async () => {
-      let cats = await repo.getCategories();
+      const cats = await repo.getCategories();
       if (cats.length) return cats;
       await repo.ensureDefaults();
       return repo.getCategories();
